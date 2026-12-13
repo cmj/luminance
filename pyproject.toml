@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luminance"
+version = "2.0.0"
+description = "Philips Hue client for Linux"
+requires-python = ">=3.10"
+license = "GPL-2.0-or-later"
+
+[project.optional-dependencies]
+gui = ["PyGObject>=3.50"]
+
+[project.scripts]
+luminance = "luminance.cli:main"
+
+[tool.setuptools]
+packages = ["luminance"]

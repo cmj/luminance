@@ -1,53 +1,34 @@
-# ![icon](https://raw.githubusercontent.com/craigcabrey/luminance/master/data/icons/hicolor/48x48/apps/luminance.png) Luminance
+# Luminance 2
 
-Luminance is a Philips Hue client for Linux written in Python and GTK+.
+Philips Hue control for Linux: command line and GTK 4 window.
+Needs a square (v2) Bridge or Bridge Pro; the round first-generation bridge is not supported.
 
-![Screenshot of UI](https://raw.githubusercontent.com/craigcabrey/luminance/master/screenshot.png)
+## Install
+The command line has no dependencies:
 
-## Features
+    pipx install --python python3.14 .
+    luminance setup            # or: luminance setup --host 192.168.1.50
 
-*Note*: The application is not release quality at this time. You will encounter
-build issues, bugs, and incomplete or non-working features. That said, please
-feel free to create an issue with your problem and I will do my best to triage
-it.
+For the window you also need GTK 4.10+, libadwaita 1.4+ and PyGObject. With pip, PyGObject
+is compiled, so install your distro's GObject-introspection, cairo and Python 3.14
+development packages first, then:
 
-* Individually control lights (brightness, color, on/off, effects)
-* Manage and control individual groups (brightness, color, on/off, effects)
-* Create new and modify existing groups (stored on the bridge, not on your computer)
-* Bridge information and management (rescan for lights, check for updates)
+    pipx install --force --python python3.14 '.[gui]'
 
-## Getting Started
+## Use
 
-### Requirements
+    luminance                                  # window
+    luminance list
+    luminance toggle kitchen
+    luminance set "desk lamp" -b 40 -k 2700
+    luminance set office -c '#ff8800'
+    luminance scene relax --room bedroom
 
-* autoconf 2.69 or later
-* Python 3.5 or later (earlier versions may work, but they haven't been tested)
-* GTK+ 3.18 or later (earlier versions may work, but they haven't been tested)
-* [phue](https://github.com/studioimaginaire/phue) 0.8 or later
-* [netdisco](https://github.com/home-assistant/netdisco) 0.7 or later
-* [requests](https://github.com/kennethreitz/requests) 2.10 or later
-* Hue bridge (tested with the first generation only)
+Settings live in `~/.config/luminance/config.json`. It holds your bridge key, so keep it private.
+The bridge's certificate is pinned at first pairing.
 
-### Installing
+## Test
 
-1. Clone this repository.
-1. In the cloned repository, run `./autogen.sh`.
-1. If everything works, run `./configure --prefix=/usr && make && sudo make install`.
+    python3.14 -m unittest discover tests
 
-## License
-
-Copyright (C) 2016 Craig Cabrey
-
-This program is free software; you can redistribute it and/or
-modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation; either version 2
-of the License, or (at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program; if not, write to the Free Software
-Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+GPL-2.0-or-later. Original Luminance by Craig Cabrey.
